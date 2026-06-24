@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;align-items:flex-start;width:100%;max-width:540px;margin:0 auto;padding:2px 6px 0">
+  <sc-for list="{{ items }}" as="item" hint-placeholder-count="4">
+    <sc-if value="{{ item.showLine }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;height:2px;border-radius:2px;margin-top:16px;background:{{ item.lineColor }};transition:background .3s"></div>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:7px">
+      <div style="width:34px;height:34px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:{{ item.dotBg }};border:1px solid {{ item.dotBorder }};color:{{ item.dotColor }};box-shadow:{{ item.ring }};transition:all .2s">{{ item.dotText }}</div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.01em;white-space:nowrap;color:{{ item.labelColor }}">{{ item.label }}</div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:500,&quot;height&quot;:80},&quot;step&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:1,&quot;max&quot;:4}}">
+class Component extends DCLogic {
+  renderVals(){
+    const step = Number(this.props.step ?? 1);
+    const labels = ['Datos','Riesgos','Plan','Firma'];
+    const items = labels.map((label,i)=>{
+      const n = i+1;
+      const done = n < step, active = n === step;
+      return {
+        showLine: i>0,
+        lineColor: n <= step ? '#2f9e72' : '#e3ded6',
+        dotBg: done ? '#eaf6f0' : active ? '#F3920C' : '#fff',
+        dotBorder: done ? '#cfe8dc' : active ? '#F3920C' : '#e3ded6',
+        dotColor: done ? '#2f9e72' : active ? '#fff' : '#a39b8f',
+        dotText: done ? '\u2713' : String(n),
+        ring: active ? '0 0 0 4px rgba(243,146,12,.15)' : 'none',
+        label,
+        labelColor: (done||active) ? '#4b443d' : '#a39b8f'
+      };
+    });
+    return { items };
+  }
+}
+</script>
+</body>
+</html>
